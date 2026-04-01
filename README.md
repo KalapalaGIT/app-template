@@ -38,7 +38,10 @@ Otherwise, to create a new repository without carrying over the template's commi
    git commit -m "Initial commit from template"
    ```
 
-4. Link to your new remote repository:
+4. Create and link to your new remote repository:
+   - Go to [GitHub](https://github.com/new) and create a **New repository**.
+   - Name your repository (do not initialize with a README, .gitignore, or license).
+   - Once created, run these commands to link it to your local project:
    ```bash
    git remote add origin https://github.com/<Your-Username>/<Your-Project-Name>.git
    git branch -M main
