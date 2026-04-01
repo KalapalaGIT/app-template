@@ -40,7 +40,7 @@ Otherwise, to create a new repository without carrying over the template's commi
 
 4. Link to your new remote repository:
    ```bash
-   git remote add origin <your-new-repo-url>
+   git remote add origin https://github.com/<Your-Username>/<Your-Project-Name>.git
    git branch -M main
    git push -u origin main
    ```
