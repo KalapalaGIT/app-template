@@ -9,7 +9,7 @@ A full-stack, typed template for rapidly building modern web applications.
 
 ## Creating a New Project from this Template
 
-If this repository is hosted on GitHub as a template, simply click the **Use this template** button. 
+This repository is hosted on GitHub as a template, simply click the **Use this template** button. 
 
 Otherwise, to create a new repository without carrying over the template's commit history:
 
