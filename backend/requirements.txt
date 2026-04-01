@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+supabase
+pydantic[email]
+pydantic-settings
+python-dotenv
+gotrue
+email-validator

@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =============================================================================
+   Design System — CSS Custom Properties
+   =============================================================================
+   These variables define your app's visual identity. They are used throughout
+   components via Tailwind classes like `bg-background`, `text-foreground`, etc.
+   
+   To customize: change the values below. Both light and dark themes are defined.
+   ============================================================================= */
+
+:root {
+  /* Core Colors */
+  --background: #e2e7ea;
+  --foreground: #1e3a8a;
+  --card: #fdfdff;
+  --card-foreground: #1e3a8a;
+  --popover: #fdfdff;
+  --popover-foreground: #1e3a8a;
+
+  /* Primary Colors */
+  --primary: #1d4ed8;
+  --primary-foreground: #fafafa;
+  --secondary: #eeeeee;
+  --secondary-foreground: #1e3a8a;
+
+  /* Accent Colors */
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --muted: #7d8896;
+  --muted-foreground: #1969ca;
+
+  /* Status Colors */
+  --success: #08b848;
+  --success-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+
+  /* Borders & Inputs */
+  --border: #bfdbfe;
+  --input: #bfdbfe;
+  --ring: #1d4ed8;
+
+  --soft-background: #f0f9ff;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Core Colors — Dark Mode */
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+
+  /* Primary Colors — Dark Mode */
+  --primary: #3b82f6;
+  --primary-foreground: #0f172a;
+  --secondary: #2d3748;
+  --secondary-foreground: #f8fafc;
+
+  /* Accent Colors — Dark Mode */
+  --accent: #2d4b7a;
+  --accent-foreground: #f8fafc;
+  --muted: #7290d7;
+  --muted-foreground: #94a3b8;
+
+  /* Status Colors — Dark Mode */
+  --success: #16a34a;
+  --success-foreground: #0f172a;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+
+  /* Borders & Inputs — Dark Mode */
+  --border: #224787b4;
+  --input: #1e293b;
+  --ring: #3b82f6;
+
+  --soft-background: #020617;
+
+  /* Shadows — Dark Mode */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+/* =============================================================================
+   Tailwind Theme Mapping
+   ============================================================================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-soft-background: var(--soft-background);
+  --font-sans: var(--font-roboto);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* =============================================================================
+   Base Styles
+   ============================================================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply h-full min-h-screen m-0 p-0 overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground overscroll-none antialiased;
+    min-height: 100vh;
+  }
+}
+
+/* =============================================================================
+   Custom Scrollbar
+   ============================================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--muted);
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+}
+
+/* =============================================================================
+   Utility Classes
+   ============================================================================= */
+
+@layer utilities {
+  /* Status Colors */
+  .text-success { color: var(--success); }
+  .text-destructive { color: var(--destructive); }
+
+  /* Glassmorphism — Use on cards/modals for a frosted-glass effect */
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/60 backdrop-blur-lg border border-white/5;
+  }
+
+  /* Hover lift — Add to cards for a subtle lift-on-hover effect */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  /* Elevated card — Use for dashboard cards, list items, etc. */
+  .card-elevated {
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    @apply rounded-xl transition-all duration-300;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    @apply border-accent/30;
+  }
+
+  /* Animation helpers */
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 150ms;
+    --tw-enter-opacity: initial;
+    --tw-enter-scale: initial;
+    --tw-enter-translate-x: initial;
+    --tw-enter-translate-y: initial;
+  }
+
+  .fade-in-0 { --tw-enter-opacity: 0; }
+  .zoom-in-95 { --tw-enter-scale: 0.95; }
+  .slide-in-from-top-2 { --tw-enter-translate-y: -0.5rem; }
+  .slide-in-from-bottom-2 { --tw-enter-translate-y: 0.5rem; }
+  .slide-in-from-left-2 { --tw-enter-translate-x: -0.5rem; }
+  .slide-in-from-right-2 { --tw-enter-translate-x: 0.5rem; }
+}
+
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0) scale3d(var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1));
+  }
+}
